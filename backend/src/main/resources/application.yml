@@ -1,0 +1,51 @@
+server:
+  port: 8080
+
+spring:
+  ai:
+    openai:
+      base-url: https://api.deepseek.com
+      api-key: ${DEEPSEEK_API_KEY}
+      chat:
+        options:
+          model: deepseek-flash
+          extra-body:
+            thinking:
+              type: disabled
+
+looptrip:
+  chapter: 6
+  model-call-timeout: 90s
+  context:
+    max-tokens: 6000
+  facts:
+    node-timeout: 5s
+    group-timeout: 10s
+    pool-size: 4
+    queue-capacity: 16
+  preference:
+    enabled: true
+    min-sessions: 3
+    max-recall: 8
+    decay-after: 90d
+    decay-factor: 0.8
+    delete-threshold: 0.35
+    directory: data/profiles
+  max-tokens: 20000
+  max-duration: 30s
+  multiplier: 1.2
+  same-fingerprint-limit: 2
+  sse-heartbeat: 15s
+  session:
+    max-live: 20
+    ttl: 30m
+  constraints:
+    route:
+      max-cross-area-per-day: 2
+      min-cross-area-gap-minutes: 40
+    pace:
+      min-attractions-per-day: 2
+      max-attractions-per-day: 4
+      max-activity-hours-per-day: 9
+      meal-window-start: "11:00"
+      meal-window-end: "14:00"

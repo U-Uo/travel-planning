@@ -1,0 +1,6 @@
+[
+  {"id":"hangzhou-west-lake","name":"西湖风景名胜区","aliases":["西湖","杭州西湖","西湖景区"],"city":"杭州","area":"西湖区","ticketPrice":0,"openingTime":"00:00-24:00","closingDays":[],"recommendedDurationHours":4.0},
+  {"id":"hangzhou-lingyin-feilaifeng","name":"灵隐飞来峰景区","aliases":["灵隐","灵隐寺","灵隐景区","飞来峰","灵隐飞来峰"],"city":"杭州","area":"西湖区","ticketPrice":45,"openingTime":"07:30-17:30","closingDays":[],"recommendedDurationHours":3.0},
+  {"id":"hangzhou-china-silk-museum","name":"中国丝绸博物馆","aliases":["中国丝绸馆","丝绸博物馆"],"city":"杭州","area":"西湖区","ticketPrice":0,"openingTime":"09:00-17:00","closingDays":["星期一"],"recommendedDurationHours":2.0},
+  {"id":"beijing-temple-of-heaven","name":"天坛公园","aliases":["天坛","北京天坛"],"city":"北京","area":"东城区","ticketPrice":15,"openingTime":"06:00-22:00","closingDays":[],"recommendedDurationHours":3.0}
+]

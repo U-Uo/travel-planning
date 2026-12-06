@@ -1,0 +1,5 @@
+[
+  {"flightNumber":"CA1702","origin":"北京","destination":"杭州","departureTime":"2026-10-01T08:10:00+08:00","arrivalTime":"2026-10-01T10:25:00+08:00","price":760},
+  {"flightNumber":"MU5458","origin":"北京","destination":"杭州","departureTime":"2026-10-01T14:20:00+08:00","arrivalTime":"2026-10-01T16:35:00+08:00","price":680},
+  {"flightNumber":"CA1703","origin":"杭州","destination":"北京","departureTime":"2026-10-03T18:10:00+08:00","arrivalTime":"2026-10-03T20:30:00+08:00","price":810}
+]

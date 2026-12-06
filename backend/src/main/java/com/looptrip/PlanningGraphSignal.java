@@ -1,0 +1,15 @@
+package com.looptrip;
+
+enum PlanningGraphSignal {
+    INITIAL,
+    PREFLIGHT_ALLOWED,
+    PREFLIGHT_STOPPED,
+    FACT_SOURCE_COMPLETED,
+    CANCELLED,
+    GUARDED,
+    GENERATED,
+    VALIDATED,
+    AWAITING_USER,
+    USER_SATISFIED,
+    USER_REVISION
+}

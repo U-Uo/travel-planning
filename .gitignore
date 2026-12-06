@@ -1,0 +1,42 @@
+# Java build output
+*.class
+*.jar
+*.war
+*.ear
+target/
+build/
+out/
+
+# Dependency and tool caches
+node_modules/
+dist/
+.gradle/
+.mvn/wrapper/maven-wrapper.jar
+
+# IDE and editor metadata
+.idea/
+*.iml
+.project
+.classpath
+.settings/
+.vscode/
+
+# Logs and temporary files
+*.log
+/logs/prompts/
+**/logs/prompts/
+/backend/data/profiles/
+*.tmp
+*.swp
+*.swo
+/docs/
+
+# Operating-system files
+.DS_Store
+Thumbs.db
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+*.local

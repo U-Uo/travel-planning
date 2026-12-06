@@ -1,0 +1,6 @@
+[
+  {"city":"杭州","date":"2026-10-01","condition":"多云","minTemperature":19,"maxTemperature":27,"precipitationProbability":20},
+  {"city":"杭州","date":"2026-10-02","condition":"小雨","minTemperature":18,"maxTemperature":24,"precipitationProbability":70},
+  {"city":"杭州","date":"2026-10-03","condition":"阴","minTemperature":18,"maxTemperature":25,"precipitationProbability":35},
+  {"city":"北京","date":"2026-10-01","condition":"晴","minTemperature":12,"maxTemperature":23,"precipitationProbability":5}
+]
