@@ -90,14 +90,18 @@ public class PlanController {
     }
 
     @DeleteMapping("/{id}/preferences/{preferenceId}")
-    public java.util.Map<String, Object> deletePreference(@PathVariable String id,
-                                                          @PathVariable String preferenceId) {
-        return java.util.Map.of("deleted", sessions.deletePreference(id, preferenceId));
+    public java.util.Map<String, Object> deletePreference(
+            @PathVariable String id,
+            @PathVariable String preferenceId,
+            @RequestHeader(value = "X-User-Id", defaultValue = "course-demo-user") String userId) {
+        return java.util.Map.of("deleted", sessions.deletePreference(id, preferenceId, userId));
     }
 
     @DeleteMapping("/{id}/profile")
-    public java.util.Map<String, Object> clearProfile(@PathVariable String id) {
-        sessions.clearProfile(id);
+    public java.util.Map<String, Object> clearProfile(
+            @PathVariable String id,
+            @RequestHeader(value = "X-User-Id", defaultValue = "course-demo-user") String userId) {
+        sessions.clearProfile(id, userId);
         return java.util.Map.of("cleared", true);
     }
 
