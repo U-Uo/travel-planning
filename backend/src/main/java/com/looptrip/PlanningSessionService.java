@@ -297,8 +297,8 @@ public class PlanningSessionService {
         return preferenceService.export(userId);
     }
 
-    public boolean deletePreference(String id, String preferenceId) {
-        SessionRuntime runtime = runtime(id);
+    public boolean deletePreference(String id, String preferenceId, String callerId) {
+        SessionRuntime runtime = authorizedRuntime(id, callerId);
         boolean deleted = preferenceService.deletePreference(runtime.session().userId(), preferenceId);
         if (deleted) runtime.pushSink().emit(new PlanningEvent(0, PlanningEventType.PREFERENCE_FORGOTTEN,
                 "用户已删除偏好", java.util.Map.of("preferenceId", preferenceId,
@@ -307,8 +307,8 @@ public class PlanningSessionService {
         return deleted;
     }
 
-    public void clearProfile(String id) {
-        SessionRuntime runtime = runtime(id);
+    public void clearProfile(String id, String callerId) {
+        SessionRuntime runtime = authorizedRuntime(id, callerId);
         UserPreferenceData before = preferenceService.export(runtime.session().userId());
         preferenceService.clear(runtime.session().userId());
         for (ConfirmedPreference item : before.confirmedPreferences()) {
@@ -559,6 +559,14 @@ public class PlanningSessionService {
     private SessionRuntime runtime(String id) {
         SessionRuntime runtime = sessions.get(id);
         if (runtime == null) throw new PlanningSessionNotFoundException(id);
+        return runtime;
+    }
+
+    private SessionRuntime authorizedRuntime(String id, String callerId) {
+        SessionRuntime runtime = runtime(id);
+        if (!runtime.session().userId().equals(UserProfileFileRepository.normalizeUserId(callerId))) {
+            throw new SessionAccessDeniedException(id);
+        }
         return runtime;
     }
 

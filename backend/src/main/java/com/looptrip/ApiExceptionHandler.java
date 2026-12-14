@@ -38,6 +38,12 @@ public class ApiExceptionHandler {
                 .body(new ApiError("SESSION_NOT_FOUND", exception.getMessage()));
     }
 
+    @ExceptionHandler(SessionAccessDeniedException.class)
+    public ResponseEntity<ApiError> sessionAccessDenied(SessionAccessDeniedException exception) {
+        return ResponseEntity.status(HttpStatus.FORBIDDEN)
+                .body(new ApiError("SESSION_ACCESS_DENIED", exception.getMessage()));
+    }
+
     @ExceptionHandler(SessionCapacityException.class)
     public ResponseEntity<ActionError> sessionCapacity(SessionCapacityException exception) {
         return ResponseEntity.status(HttpStatus.TOO_MANY_REQUESTS)
